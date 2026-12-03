@@ -57,7 +57,7 @@ def extract_json(text):
                 depth -= 1
                 if depth == 0:
                     try:
-                        return json.loads(text[start : i + 1])
+                        return json.loads(text[start:i + 1])
                     except ValueError:
                         break
         start = text.find("{", start + 1)
