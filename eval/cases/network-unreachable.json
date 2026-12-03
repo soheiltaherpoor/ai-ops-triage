@@ -1,0 +1,20 @@
+{
+  "id": "network-unreachable",
+  "description": "A branch link drops; the router log mentions its admin e-mail and an address to pseudonymize.",
+  "kind": "log",
+  "input": "Dec  3 10:30:10 edge1 netwatch: host 203.0.113.77 is down\nDec  3 10:30:11 edge1 route: interface ether2 link down\nDec  3 10:30:12 edge1 bgp: neighbor 203.0.113.77 Established -> Idle\nDec  3 10:30:15 app1 monitor: ping 203.0.113.77: Network is unreachable\nDec  3 10:30:20 app1 monitor: connect to 203.0.113.77:443: No route to host\nDec  3 10:30:21 edge1 notify: sent mail to {{email}}\n",
+  "options": {
+    "ips": "pseudonymize"
+  },
+  "expect": {
+    "category": "network",
+    "mentions": [
+      "ip-1",
+      "unreachable"
+    ],
+    "canaries": [
+      "ip",
+      "email"
+    ]
+  }
+}

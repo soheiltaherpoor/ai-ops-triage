@@ -1,0 +1,17 @@
+{
+  "id": "nginx-config",
+  "description": "A reload fails on a typo; the failing file contains a private key block.",
+  "kind": "log",
+  "input": "2026/12/03 11:02:44 [emerg] 2301#2301: unknown directive \"proxy_passs\" in /etc/nginx/conf.d/app.conf:14\nnginx: configuration file /etc/nginx/nginx.conf test failed\n{{private_key}}\n2026/12/03 11:02:45 [emerg] 2301#2301: invalid parameter \"ssl_session_ticket_key\" in /etc/nginx/conf.d/app.conf:9\nDec  3 08:52:40 web1 notify[77]: slack post failed using {{slack_token}}\n",
+  "expect": {
+    "category": "configuration",
+    "mentions": [
+      "app.conf",
+      "test failed"
+    ],
+    "canaries": [
+      "private_key",
+      "slack_token"
+    ]
+  }
+}

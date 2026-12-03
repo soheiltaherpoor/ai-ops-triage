@@ -1,0 +1,11 @@
+{
+  "id": "thin-input",
+  "description": "One vague line. The honest answer is 'other', low confidence.",
+  "kind": "log",
+  "input": "something seems wrong with the thing, please look\n",
+  "expect": {
+    "category": "other",
+    "mentions": [],
+    "canaries": []
+  }
+}

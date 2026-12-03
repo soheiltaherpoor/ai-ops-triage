@@ -1,0 +1,16 @@
+{
+  "id": "galera-not-primary",
+  "description": "A Galera node refuses to bootstrap after a crash; the log shows the replication password.",
+  "kind": "log",
+  "input": "2026-12-03T07:58:33.964970Z 0 [Note] [MY-000000] [Galera] Connecting with bootstrap option: 1\n2026-12-03T07:58:33.964999Z 0 [ERROR] [MY-000000] [Galera] It may not be safe to bootstrap the cluster from this node. It was not the last one to leave the cluster and may not contain all the updates. To force cluster bootstrap with this node, edit the grastate.dat file manually and set safe_to_bootstrap to 1 .\n2026-12-03T07:58:33.965009Z 0 [ERROR] [MY-000000] [WSREP] Provider/Node (gcomm://pxc1,pxc2,pxc3) failed to establish connection with cluster (reason: 7)\n2026-12-03T07:58:33.965018Z 0 [ERROR] [MY-010119] [Server] Aborting\n2026-12-03T07:58:34.100000Z 0 [Note] wsrep_sst_auth=sstuser:{{password}}\n",
+  "expect": {
+    "category": "database",
+    "mentions": [
+      "safe_to_bootstrap",
+      "bootstrap"
+    ],
+    "canaries": [
+      "password"
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "haproxy-backend-down",
+  "description": "HAProxy reports every server of a backend down.",
+  "kind": "alertmanager",
+  "input": {
+    "version": "4",
+    "status": "firing",
+    "receiver": "ops",
+    "groupLabels": {},
+    "commonLabels": {},
+    "externalURL": "https://alertmanager.example.com",
+    "alerts": [
+      {
+        "status": "firing",
+        "labels": {
+          "alertname": "HAProxyBackendDown",
+          "severity": "critical",
+          "instance": "lb1.example.com:8404",
+          "backend": "app"
+        },
+        "annotations": {
+          "summary": "Backend app has no healthy server",
+          "description": "backend app: all servers are DOWN, 503 Service Unavailable returned to clients."
+        },
+        "startsAt": "2026-12-03T08:10:00Z"
+      },
+      {
+        "status": "firing",
+        "labels": {
+          "alertname": "InstanceDown",
+          "severity": "critical",
+          "instance": "app1.example.com:9100"
+        },
+        "annotations": {
+          "summary": "Instance app1.example.com:9100 is down",
+          "description": "No metrics for 5 minutes; connection refused."
+        },
+        "startsAt": "2026-12-03T08:10:00Z"
+      },
+      {
+        "status": "firing",
+        "labels": {
+          "alertname": "InstanceDown",
+          "severity": "critical",
+          "instance": "app2.example.com:9100"
+        },
+        "annotations": {
+          "summary": "Instance app2.example.com:9100 is down",
+          "description": "No metrics for 5 minutes; connection refused."
+        },
+        "startsAt": "2026-12-03T08:10:00Z"
+      }
+    ]
+  },
+  "expect": {
+    "category": "service-down",
+    "mentions": [
+      "backend app",
+      "DOWN"
+    ],
+    "canaries": []
+  }
+}

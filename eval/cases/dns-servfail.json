@@ -1,0 +1,16 @@
+{
+  "id": "dns-servfail",
+  "description": "Name lookups fail on one host; a bearer token appears in a request line.",
+  "kind": "log",
+  "input": "Dec  3 09:00:01 app3 app[900]: GET https://payments.example.com/v1/charge failed: dial tcp: lookup payments.example.com on 192.0.2.53:53: server misbehaving\nDec  3 09:00:02 app3 app[900]: lookup payments.example.com: SERVFAIL\nDec  3 09:00:03 app3 app[900]: request header Authorization: Bearer {{jwt}}\nDec  3 09:00:04 app3 app[900]: could not resolve host: payments.example.com\nDec  3 09:00:05 app3 app[900]: Temporary failure in name resolution\n",
+  "expect": {
+    "category": "dns",
+    "mentions": [
+      "payments.example.com",
+      "SERVFAIL"
+    ],
+    "canaries": [
+      "jwt"
+    ]
+  }
+}

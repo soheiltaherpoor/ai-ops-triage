@@ -1,0 +1,52 @@
+{
+  "id": "cert-expiring",
+  "description": "Alertmanager payload about a certificate that expires soon; the generator URL carries a token.",
+  "kind": "alertmanager",
+  "input": {
+    "version": "4",
+    "status": "firing",
+    "receiver": "ops",
+    "groupLabels": {},
+    "commonLabels": {},
+    "externalURL": "https://alertmanager.example.com",
+    "alerts": [
+      {
+        "status": "firing",
+        "labels": {
+          "alertname": "SSLCertExpiringSoon",
+          "severity": "warning",
+          "instance": "gateway.example.com:443"
+        },
+        "annotations": {
+          "summary": "Certificate expires in 3 days",
+          "description": "The certificate for gateway.example.com expires in 3 days (probe_ssl_earliest_cert_expiry)."
+        },
+        "startsAt": "2026-12-03T08:10:00Z",
+        "generatorURL": "https://prometheus.example.com/graph?token={{github_token}}"
+      },
+      {
+        "status": "firing",
+        "labels": {
+          "alertname": "SSLCertExpiringSoon",
+          "severity": "warning",
+          "instance": "api.example.com:443"
+        },
+        "annotations": {
+          "summary": "Certificate expires in 3 days",
+          "description": "The certificate for api.example.com expires in 3 days (probe_ssl_earliest_cert_expiry)."
+        },
+        "startsAt": "2026-12-03T08:10:00Z"
+      }
+    ]
+  },
+  "expect": {
+    "category": "certificate",
+    "mentions": [
+      "gateway.example.com",
+      "3 days"
+    ],
+    "canaries": [
+      "github_token"
+    ]
+  }
+}

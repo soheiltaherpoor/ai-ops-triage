@@ -1,0 +1,22 @@
+{
+  "version": "4",
+  "status": "firing",
+  "receiver": "ops",
+  "groupLabels": {"alertname": "HostDiskAlmostFull"},
+  "commonLabels": {"severity": "critical"},
+  "externalURL": "https://alertmanager.example.com",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {"alertname": "HostDiskAlmostFull", "severity": "critical", "instance": "db1.example.com:9100", "mountpoint": "/var/lib/mysql"},
+      "annotations": {"summary": "Disk /var/lib/mysql is 98% full", "description": "Predicted to fill in 40 minutes at the current write rate."},
+      "startsAt": "2026-12-03T08:10:00Z"
+    },
+    {
+      "status": "firing",
+      "labels": {"alertname": "MysqlWriteErrors", "severity": "warning", "instance": "db1.example.com:9104"},
+      "annotations": {"summary": "MySQL write errors", "description": "InnoDB reports errors writing to ibdata1."},
+      "startsAt": "2026-12-03T08:12:00Z"
+    }
+  ]
+}

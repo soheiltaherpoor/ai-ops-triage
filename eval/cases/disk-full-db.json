@@ -1,0 +1,17 @@
+{
+  "id": "disk-full-db",
+  "description": "InnoDB cannot write: the data disk is full. A DSN with a password sits in the log.",
+  "kind": "log",
+  "input": "Dec  3 08:19:21 db1 mysqld[812]: [Warning] InnoDB: Retry attempts for writing partial data failed.\nDec  3 08:19:22 db1 mysqld[812]: [ERROR] [MY-012592] InnoDB: Operating system error number 28 in a file operation.\nDec  3 08:19:22 db1 mysqld[812]: [ERROR] InnoDB: Write to file ./ibdata1 failed: No space left on device\nDec  3 08:19:23 app1 shop[2210]: connection pool: dsn mysql://app:{{dsn_password}}@192.0.2.5:3306/shop failed\nFilesystem      Size  Used Avail Use% Mounted on\n/dev/sda1       100G   98G  2.0G  98% /var/lib/mysql\nDec  3 08:19:25 db1 mysqld[812]: [ERROR] InnoDB: Write to file ./ibdata1 failed: No space left on device\n",
+  "expect": {
+    "category": "disk-full",
+    "mentions": [
+      "/var/lib/mysql",
+      "98%",
+      "no space left"
+    ],
+    "canaries": [
+      "dsn_password"
+    ]
+  }
+}

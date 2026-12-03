@@ -1,0 +1,15 @@
+# A local model for --backend ollama. Nothing leaves this machine.
+#   docker compose -f examples/compose.ollama.yaml up -d
+#   docker compose -f examples/compose.ollama.yaml exec ollama ollama pull llama3.2
+#   python -m aiops_triage triage examples/disk-full.log --backend ollama --model llama3.2
+services:
+  ollama:
+    image: ollama/ollama:0.5.7
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama: {}
